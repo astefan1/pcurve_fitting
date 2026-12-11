@@ -1,9 +1,8 @@
 [![DOI](https://zenodo.org/badge/956470504.svg)](https://doi.org/10.5281/zenodo.17940878)
 
+# Beyond the Skew: Exploring p-Curves through Simulations
+
 This repository contains the code to fit a p-curve to the results of [Clarke et al. (2026)](https://doi.org/10.31234/osf.io/txzeu_v1). Specifically, in this project we fit simulated p-curves to two empirical p-curves from Clarke et al. (2026): one p-curve of experiments published in Social Psychological and Personality Science (SPPS) between 2010 and 2012 and a second p-curve of experiments published at SPPS between 2016 and 2019.
-
-Here is the link to the Google doc that we'll use for keeping track of the project organization: https://docs.google.com/document/d/1clkeVn67dqRXtTqbZvx74JBFI9EQF0QWn0f4JlxoaLc/edit?usp=sharing
-
 
 ## Installing the package
 
