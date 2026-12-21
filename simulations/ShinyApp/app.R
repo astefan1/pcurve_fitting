@@ -231,7 +231,7 @@ ui <- fluidPage(
 server <- function(input, output, session) {
 
   observeEvent(input$reset, {
-    updateSliderTextInput(session, "nvar", selected = mid_choice_chr(ch_nvar[ßch_nvar != "1"]))
+    updateSliderTextInput(session, "nvar", selected = mid_choice_chr(ch_nvar[ch_nvar != "1"]))
     updateSliderTextInput(session, "r", selected = mid_choice_chr(ch_r))
     updateSliderTextInput(session, "d", selected = mid_choice_chr(ch_d))
     updateSliderTextInput(session, "prop_Hacker", selected = mid_choice_chr(ch_propHacker[ch_propHacker != "0"]))
