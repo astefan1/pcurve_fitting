@@ -160,7 +160,10 @@ ui <- fluidPage(
                       selected = mid_choice_chr(ch_r),
                       grid = TRUE),
         selectInput("strategy", "Selection strategy",
-                  choices = choices_without_any(simres$strategy), selected = "1")
+                    choices = c("Smallest p-value" = "1",
+                                "Smallest significant p-value" = "2",
+                                "First significant p-value" = "3"),
+                    selected = "1")
       ),
 
       conditionalPanel(
@@ -228,19 +231,22 @@ ui <- fluidPage(
 server <- function(input, output, session) {
 
   observeEvent(input$reset, {
-    updateSliderTextInput(session, "nvar", selected = mid_choice_chr(ch_nvar))
+    updateSliderTextInput(session, "nvar", selected = mid_choice_chr(ch_nvar[ßch_nvar != "1"]))
     updateSliderTextInput(session, "r", selected = mid_choice_chr(ch_r))
     updateSliderTextInput(session, "d", selected = mid_choice_chr(ch_d))
-    updateSliderTextInput(session, "prop_Hacker", selected = mid_choice_chr(ch_propHacker))
+    updateSliderTextInput(session, "prop_Hacker", selected = mid_choice_chr(ch_propHacker[ch_propHacker != "0"]))
     updateSliderTextInput(session, "prop_H1", selected = mid_choice_chr(ch_propH1))
     updateSliderTextInput(session, "het", selected = mid_choice_chr(ch_het))
 
-    updateSelectInput(session, "strategy", selected = "Any")
+    updateSelectInput(session, "strategy", selected = "1")
     updateSelectInput(session, "condition", selected = "Any")
-    updateSelectInput(session, "type", selected = "Any")
-    updateSelectInput(session, "nmin", selected = "Any")
-    updateSelectInput(session, "nmax", selected = "Any")
-    updateSelectInput(session, "stepsize", selected = "Any")
+    updateSelectInput(session, "type", selected = "multDV")
+    updateSliderTextInput(session, "nmin", selected = min(simres$nmin, na.rm = TRUE))
+    updateSliderTextInput(session, "nmax", selected = max(simres$nmax, na.rm = TRUE))
+    updateSliderTextInput(session, "stepsize", selected = min(simres$stepsize, na.rm = TRUE))
+    updateSliderTextInput(session, "d_perfect", selected = mid_choice_chr(ch_d[ch_d != "0"]))
+    updateSliderTextInput(session, "het_perfect", selected = mid_choice_chr(ch_het))
+    updateSliderTextInput(session, "prop_H1_perfect", selected = mid_choice_chr(ch_propH1[ch_propH1 != "0"]))
     updateSelectInput(session, "reference_line", selected = "None")
   })
   
